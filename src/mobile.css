@@ -295,3 +295,22 @@
     min-width: 0;
   }
 }
+
+/* Navigation keeps its existing colors. Only the small marker moves. */
+.sidebar nav .nav-item, .mobile-nav .nav-item { position: relative; }
+.nav-selection-marker { position: absolute; pointer-events: none; border-radius: 999px; background: var(--accent); }
+.sidebar .nav-selection-marker { inset: 12px auto 12px 3px; width: 2px; }
+.mobile-nav .nav-selection-marker { inset: auto auto 2px calc(50% - 7px); width: 14px; height: 2px; }
+.brand .brand-mark-refined {
+  position: relative;
+  background: linear-gradient(150deg, var(--surface-raised), var(--background-elevated));
+  box-shadow: inset 0 1px 0 var(--border-strong);
+}
+.brand-mark-refined::after {
+  content: ""; position: absolute; width: 5px; height: 5px; right: 6px; bottom: 7px;
+  border-radius: 50%; background: var(--accent);
+}
+.session-row-v051 .session-row-meta { display: flex; flex-wrap: wrap; gap: 2px 0; align-items: baseline; }
+.session-row-meta > :not(:first-child)::before { content: "·"; margin-inline: 0.45em; color: var(--text-tertiary); }
+.session-row-v051 .session-row-money { display: grid; gap: 3px; text-align: right; font-variant-numeric: tabular-nums; }
+.session-row-money small { white-space: nowrap; }

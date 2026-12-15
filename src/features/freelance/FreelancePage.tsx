@@ -34,7 +34,7 @@ import {
   visibleFreelanceClients,
 } from "../../lib/finance";
 import type { FinancialPeriod } from "../../lib/finance";
-import { euro, minutesLabel } from "../../lib/format";
+import { dateLabel, euro, minutesLabel } from "../../lib/format";
 import {
   moveClientInOrder,
   reconcileClientOrder,
@@ -959,14 +959,17 @@ export function SessionRow({
           >
             {session.title}
           </button>
-          <small>
-            {session.session_date} ·{" "}
-            {minutesLabel(Number(session.duration_minutes || 0))}
-            {mission ? ` · ${mission.name}` : ""}
+          <small className="session-row-meta">
+            <time dateTime={session.session_date}>{dateLabel(session.session_date)}</time>
+            <span>{minutesLabel(Number(session.duration_minutes || 0))}</span>
+            {mission && <span>{mission.name}</span>}
           </small>
         </div>
         <div>
-          <strong>{euro(Number(session.net_amount))}</strong>
+          <div className="session-row-money">
+            <strong>{euro(Number(session.net_amount))}</strong>
+            <small>{euro(Number(session.hourly_rate))} / h</small>
+          </div>
           <Status>
             {state === "paid"
               ? "Payée"

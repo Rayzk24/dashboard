@@ -8,6 +8,7 @@ import {
   Users,
 } from 'lucide-react';
 import { useLayoutEffect } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAppData } from '../../app/AppDataProvider';
 import { dateLabel } from '../../lib/format';
@@ -40,12 +41,12 @@ export function AppShell({ onSignOut }: { onSignOut: () => void }) {
       <aside className="sidebar">
         <div>
           <button className="brand" onClick={() => navigate('/')}>
-            <span className="brand-mark">R</span>
+            <span className="brand-mark brand-mark-refined" aria-hidden="true">R</span>
             <span>
               {settings?.display_name || 'Rayzk'}<b>.</b>
             </span>
           </button>
-          <nav>{navigation.map((item) => <NavItem key={item.to} {...item} />)}</nav>
+          <nav>{navigation.map((item) => <NavItem key={item.to} group="sidebar" {...item} />)}</nav>
         </div>
         <div className="sidebar-foot">
           <div className="sidebar-profile">
@@ -95,7 +96,7 @@ export function AppShell({ onSignOut }: { onSignOut: () => void }) {
         <Outlet />
       </main>
       <nav className="mobile-nav">
-        {navigation.map((item) => <NavItem key={item.to} {...item} />)}
+        {navigation.map((item) => <NavItem key={item.to} group="mobile" {...item} />)}
       </nav>
     </div>
   );
@@ -105,19 +106,31 @@ function NavItem({
   to,
   label,
   icon: Icon,
+  group,
 }: {
   to: string;
   label: string;
   icon: typeof LayoutDashboard;
+  group: "sidebar" | "mobile";
 }) {
+  const reducedMotion = useReducedMotion();
   return (
     <NavLink
       to={to}
       end={to === '/'}
       className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
     >
-      <Icon size={19} />
-      <span>{label}</span>
+      {({ isActive }) => (
+        <>
+          {isActive && (
+            <motion.i aria-hidden="true" className="nav-selection-marker"
+              layoutId={reducedMotion ? undefined : 'nav-selection-' + group}
+              transition={{ duration: 0.18, ease: [0.2, 0.7, 0.2, 1] }} />
+          )}
+          <Icon size={19} />
+          <span>{label}</span>
+        </>
+      )}
     </NavLink>
   );
 }

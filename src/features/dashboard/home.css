@@ -1,0 +1,52 @@
+.cockpit .mast, .cockpit .slab-head, .cockpit .ledger-main, .cockpit .split-money {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.cockpit .mast { margin-bottom: 20px; flex-wrap: wrap; }
+.cockpit .mast h1 span, .cockpit .slab-head h2 svg { color: var(--accent-hover); }
+.cockpit .overview { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(270px, 1fr); gap: 16px; }
+.cockpit .slab { min-width: 0; padding: 21px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); }
+.cockpit .slab-head { margin-bottom: 14px; flex-wrap: wrap; }
+.cockpit .slab-head h2 { display: flex; gap: 9px; align-items: center; margin: 0; font-size: 18px; }
+.cockpit .slab-head > span, .cockpit .week-total span, .cockpit .week-total p,
+.cockpit .ledger-main span, .cockpit .split-money > div { color: var(--muted); font-size: 13px; }
+.cockpit .activity { background: linear-gradient(140deg, var(--accent-softer), transparent 70%), var(--surface); }
+.cockpit .week-plot { display: flex; align-items: center; gap: clamp(12px, 3vw, 36px); }
+.cockpit .week-total strong { display: block; font-size: clamp(28px, 3vw, 40px); white-space: nowrap; letter-spacing: -.05em; }
+.cockpit .week-total p { margin: 12px 0 0; }
+.cockpit .week-total b { color: var(--accent-hover); font-size: 18px; }
+.cockpit .week-bars { --plot-height: 78px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); flex: 1; align-items: end; gap: 4px; min-width: 0; }
+.cockpit .week-bars > div { display: grid; align-content: end; justify-items: center; gap: 5px; }
+.cockpit .week-bars span, .cockpit .week-bars time { font-size: 12px; color: var(--text-secondary); white-space: nowrap; }
+.cockpit .week-bars time { text-transform: capitalize; }
+.cockpit .week-bars i { width: 68%; max-width: 36px; border-radius: 6px 6px 2px 2px; background: var(--accent); display: block; }
+.cockpit .week-bars .current time { color: var(--text-primary); font-weight: 750; }
+.cockpit .week-bars .current i { background: repeating-linear-gradient(130deg,var(--accent-hover) 0 4px,var(--accent) 4px 8px); }
+.cockpit .ledger-main strong { font-size: 23px; letter-spacing: -.035em; white-space: nowrap; }
+.cockpit .track { height: 7px; background: var(--warning-soft); border-radius: 99px; overflow: hidden; margin: 14px 0; }
+.cockpit .track i { display: block; height: 100%; background: var(--success); }
+.cockpit .split-money > :last-child { text-align: right; }
+.cockpit .split-money b { display: block; color: var(--success); font-size: 17px; }
+.cockpit .split-money > :last-child b { color: var(--warning); }
+.cockpit .jump { display: inline-flex; gap: 4px; align-items: center; color: var(--accent-hover); font-size: 13px; font-weight: 650; margin-top: 12px; }
+.cockpit .slab-head .jump { margin-top: 0; }
+.cockpit .logrow, .cockpit .routine-line { width: 100%; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink); text-align: left; min-height: 48px; }
+.cockpit .logrow { display: grid; align-items: center; gap: 9px; padding: 12px 0; font-size: 13px; grid-template-columns: 35px minmax(0, 1fr) max-content max-content max-content 15px; }
+.cockpit .logrow:hover, .cockpit .routine-line:hover { background: var(--surface-muted); }
+.cockpit .monogram { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--accent-soft); color: var(--accent-hover); font-weight: 700; }
+.cockpit .logrow b, .cockpit .logrow small { overflow-wrap: anywhere; }
+.cockpit .logrow small { display: block; color: var(--muted); margin-top: 2px; }
+.cockpit .logrow time { color: var(--muted); white-space: nowrap; }
+.cockpit .logrow strong, .cockpit .logrow > span:nth-last-child(2) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cockpit .routine-line { display: flex; align-items: center; gap: 11px; font-size: 14px; }
+.cockpit .routine-line i { display: grid; place-items: center; flex: none; width: 21px; height: 21px; border: 1px solid var(--border-strong); border-radius: 6px; }
+.cockpit .routine-line[aria-pressed="true"] i { background: var(--success); color: var(--background); }
+@media (max-width: 1100px) { .cockpit .week-plot { flex-wrap: wrap; } .cockpit .week-bars { flex: 1 1 100%; } }
+@media (max-width: 960px) { .cockpit .overview { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 560px) {
+  .cockpit .slab { padding: 15px; }
+  .cockpit .week-bars span, .cockpit .week-bars time { font-size: 10px; }
+  .cockpit .logrow { grid-template-columns: minmax(0,1fr) max-content max-content; }
+  .cockpit .logrow .monogram, .cockpit .logrow svg { display: none; }
+  .cockpit .logrow > span:nth-child(2) { grid-row: span 2; }
+  .cockpit .logrow time { grid-column: 2; grid-row: 2; }
+}
