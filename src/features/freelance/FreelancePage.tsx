@@ -966,10 +966,7 @@ export function SessionRow({
           </small>
         </div>
         <div>
-          <div className="session-row-money">
-            <strong>{euro(Number(session.net_amount))}</strong>
-            <small>{euro(Number(session.hourly_rate))} / h</small>
-          </div>
+          <strong>{euro(Number(session.net_amount))}</strong>
           <Status>
             {state === "paid"
               ? "Payée"

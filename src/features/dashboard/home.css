@@ -30,8 +30,8 @@
 .cockpit .jump { display: inline-flex; gap: 4px; align-items: center; color: var(--accent-hover); font-size: 13px; font-weight: 650; margin-top: 12px; }
 .cockpit .slab-head .jump { margin-top: 0; }
 .cockpit .logrow, .cockpit .routine-line { width: 100%; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink); text-align: left; min-height: 48px; }
-.cockpit .logrow { display: grid; align-items: center; gap: 9px; padding: 12px 0; font-size: 13px; grid-template-columns: 35px minmax(0, 1fr) max-content max-content max-content 15px; }
-.cockpit .logrow:hover, .cockpit .routine-line:hover { background: var(--surface-muted); }
+.cockpit .logrow { display: grid; align-items: center; gap: 9px; padding: 12px 8px; border-radius: 12px; border-top-color: transparent; font-size: 13px; grid-template-columns: 35px minmax(0, 1fr) max-content max-content max-content 15px; }
+.cockpit .logrow:hover, .cockpit .logrow:focus-visible, .cockpit .routine-line:hover { background: var(--surface-muted); }
 .cockpit .monogram { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--accent-soft); color: var(--accent-hover); font-weight: 700; }
 .cockpit .logrow b, .cockpit .logrow small { overflow-wrap: anywhere; }
 .cockpit .logrow small { display: block; color: var(--muted); margin-top: 2px; }
