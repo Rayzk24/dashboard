@@ -10,7 +10,6 @@ import {
   Pencil,
   Plus,
   Trash2,
-  UserPlus,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -29,6 +28,8 @@ import {
   financialDataForPeriod,
   financialPeriodPreference,
   financialSummary,
+  financeMetricTone,
+  preferredFreelanceClient,
   projectsForClient,
   sessionPaymentState,
   visibleFreelanceClients,
@@ -49,6 +50,7 @@ import { PaymentDetailsModal } from "./PaymentDetailsModal";
 import { FreelanceAnalytics } from "./FreelanceAnalytics";
 import { ReportPanel } from "./ReportPanel";
 import { SessionDetailsModal } from "./SessionDetailsModal";
+import "./freelance-polish.css";
 
 type Period = FinancialPeriod;
 type ModalName =
@@ -57,6 +59,7 @@ type ModalName =
   | "mission"
   | "edit-mission"
   | "session"
+  | "quick-session"
   | "sessions"
   | "payment"
   | "report"
@@ -64,8 +67,15 @@ type ModalName =
 
 export function FreelancePage() {
   const data = useAppData();
-  const [clientId, setClientId] = useState("");
-  const [mobileDetail, setMobileDetail] = useState(false);
+  const selectedClientKey = `rayzk.freelance.selected-client.${data.userId}`;
+  const [rememberedClientId, setRememberedClientId] = useState(() => {
+    try {
+      return window.localStorage.getItem(selectedClientKey) ?? "";
+    } catch {
+      return "";
+    }
+  });
+  const [mobileDetail, setMobileDetail] = useState<boolean | null>(null);
   const [analyticsOpen, setAnalyticsOpen] = useState(false);
   const periodStorageKey = `rayzk.freelance.period.${data.userId}`;
   const [period, setPeriod] = useState<Period>(() => {
@@ -110,10 +120,6 @@ export function FreelancePage() {
   }, [orderedClientIds, unorderedVisibleClients]);
 
   useEffect(() => {
-    if (clientId && visibleClients.some((item) => item.id === clientId)) return;
-    setClientId(visibleClients[0]?.id ?? "");
-  }, [clientId, visibleClients]);
-  useEffect(() => {
     if (data.loading) return;
     try {
       window.localStorage.setItem(clientOrderKey, JSON.stringify(orderedClientIds));
@@ -128,8 +134,18 @@ export function FreelancePage() {
       /* La période reste utilisable pour la session si le stockage est indisponible. */
     }
   }, [period, periodStorageKey]);
-  const client = data.clients.find((item) => item.id === clientId);
   const scoped = financialDataForPeriod(data.sessions, data.payments, period);
+  const client = preferredFreelanceClient(visibleClients, data.sessions, rememberedClientId);
+  const showMobileDetail = Boolean(client && (mobileDetail ?? (client.id === rememberedClientId)));
+  const rememberClient = (id: string) => {
+    setRememberedClientId(id);
+    try {
+      if (id) window.localStorage.setItem(selectedClientKey, id);
+      else window.localStorage.removeItem(selectedClientKey);
+    } catch {
+      /* Le client reste sélectionné pour cette visite. */
+    }
+  };
   const summary = globalSummary(
     data.clients,
     data.projects,
@@ -137,7 +153,7 @@ export function FreelancePage() {
     data.allocations,
   );
   const selectClient = (id: string) => {
-    setClientId(id);
+    rememberClient(id);
     setMissionId(null);
     setMobileDetail(true);
   };
@@ -159,7 +175,8 @@ export function FreelancePage() {
       await data.update("clients", client.id, { status: "archived" });
       setConfirmArchive(false);
       setMissionId(null);
-      setClientId("");
+      rememberClient("");
+      setMobileDetail(false);
       setModal(null);
     } catch {
       /* La bannière de synchronisation affiche l’erreur et garde la confirmation ouverte. */
@@ -167,13 +184,10 @@ export function FreelancePage() {
   };
   return (
     <section className="page freelance-v051">
-      <div className="page-intro">
-        <div>
-          <p className="eyebrow">Freelance</p>
-          <h1>Chaque client a son espace.</h1>
-        </div>
-        <button className="button primary" onClick={() => setModal("client")}>
-          <UserPlus size={16} /> Ajouter un client
+      <div className="page-intro freelance-intro">
+        <h1>Freelance</h1>
+        <button className="button primary" onClick={() => setModal(client ? "quick-session" : "client")}>
+          <Plus size={16} /> {client ? "Ajouter une session" : "Ajouter un client"}
         </button>
       </div>
       <section className="panel freelance-global">
@@ -208,13 +222,12 @@ export function FreelancePage() {
           <Metric
             label="Travail valorisé"
             value={euro(summary.valued)}
-            tone="amber"
           />
-          <Metric label="Reçu" value={euro(summary.received)} tone="green" />
+          <Metric label="Reçu" value={euro(summary.received)} tone={financeMetricTone("received", summary.received)} />
           <Metric
             label="À recevoir"
             value={euro(summary.remaining)}
-            tone="brick"
+            tone={financeMetricTone("remaining", summary.remaining)}
           />
           <Metric
             label="Actifs"
@@ -223,7 +236,7 @@ export function FreelancePage() {
           />
         </div>
       </section>
-      <div className={`freelance-split ${mobileDetail ? "mobile-detail" : ""}`}>
+      <div className={`freelance-split ${showMobileDetail ? "mobile-detail" : ""}`}>
         <aside className="client-pane">
           <header>
             <div>
@@ -247,7 +260,7 @@ export function FreelancePage() {
               ).remaining;
               return (
                 <div
-                  className={`client-list-row ${item.id === clientId ? "selected" : ""}`}
+                  className={`client-list-row ${item.id === client?.id ? "selected" : ""}`}
                   key={item.id}
                 >
                   <button
@@ -364,6 +377,11 @@ export function FreelancePage() {
           onClose={() => setModal(null)}
         />
       )}{" "}
+      {modal === "quick-session" && client && (
+        <Modal title="Ajouter une session" onClose={() => setModal(null)}>
+          <SessionForm clientId={client.id} onDone={() => setModal(null)} />
+        </Modal>
+      )}
       {modal === "session" && client && (
         <Modal title="Ajouter une session" onClose={() => setModal(null)}>
           <SessionForm
@@ -475,13 +493,12 @@ function ClientWorkspace({
         <Metric
           label="Travail valorisé"
           value={euro(summary.generated)}
-          tone="amber"
         />
-        <Metric label="Reçu" value={euro(summary.received)} tone="green" />
+        <Metric label="Reçu" value={euro(summary.received)} tone={financeMetricTone("received", summary.received)} />
         <Metric
           label="À recevoir"
           value={euro(summary.remaining)}
-          tone="brick"
+          tone={financeMetricTone("remaining", summary.remaining)}
         />
       </div>
       <section className="workspace-section">

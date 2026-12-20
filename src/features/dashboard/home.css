@@ -11,22 +11,40 @@
 .cockpit .ledger-main span, .cockpit .split-money > div { color: var(--muted); font-size: 13px; }
 .cockpit .activity { background: linear-gradient(140deg, var(--accent-softer), transparent 70%), var(--surface); }
 .cockpit .week-plot { display: flex; align-items: center; gap: clamp(12px, 3vw, 36px); }
+.cockpit .week-total { flex: 0 0 max(112px, 22%); }
 .cockpit .week-total strong { display: block; font-size: clamp(28px, 3vw, 40px); white-space: nowrap; letter-spacing: -.05em; }
 .cockpit .week-total p { margin: 12px 0 0; }
 .cockpit .week-total b { color: var(--accent-hover); font-size: 18px; }
 .cockpit .week-bars { --plot-height: 78px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); flex: 1; align-items: end; gap: 4px; min-width: 0; }
-.cockpit .week-bars > div { display: grid; align-content: end; justify-items: center; gap: 5px; }
+.cockpit .week-bars > button {
+  display: grid; align-content: end; justify-items: center; gap: 5px;
+  min-width: 0; min-height: calc(var(--plot-height) + 35px); padding: 3px 0;
+  border: 0; border-radius: 9px; background: transparent; color: inherit;
+  transition: background-color 140ms ease;
+}
+.cockpit .week-bars > button:hover { background: var(--surface-muted); }
+.cockpit .week-bars > button[aria-pressed="true"] { background: var(--accent-softer); }
+.cockpit .week-bars > button:active { transform: none; }
+.cockpit .week-bars > button:focus-visible { outline-offset: -2px; }
+.cockpit .day-summary p { text-transform: capitalize; }
+.cockpit .day-summary b { font-variant-numeric: tabular-nums; }
 .cockpit .week-bars span, .cockpit .week-bars time { font-size: 12px; color: var(--text-secondary); white-space: nowrap; }
 .cockpit .week-bars time { text-transform: capitalize; }
-.cockpit .week-bars i { width: 68%; max-width: 36px; border-radius: 6px 6px 2px 2px; background: var(--accent); display: block; }
-.cockpit .week-bars .current time { color: var(--text-primary); font-weight: 750; }
-.cockpit .week-bars .current i { background: repeating-linear-gradient(130deg,var(--accent-hover) 0 4px,var(--accent) 4px 8px); }
+.cockpit .week-bars i { width: 68%; max-width: 36px; border-radius: 6px 6px 2px 2px; background: var(--accent); display: block; transition: background-color 140ms ease; }
+.cockpit .week-bars > button[aria-pressed="true"] i { background: var(--accent-hover); }
+.cockpit .week-bars > button[aria-pressed="true"] time { color: var(--text-primary); }
+.cockpit .week-bars .current time { text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .cockpit .week-bars > button, .cockpit .week-bars i { transition: none; }
+}
 .cockpit .ledger-main strong { font-size: 23px; letter-spacing: -.035em; white-space: nowrap; }
 .cockpit .track { height: 7px; background: var(--warning-soft); border-radius: 99px; overflow: hidden; margin: 14px 0; }
 .cockpit .track i { display: block; height: 100%; background: var(--success); }
 .cockpit .split-money > :last-child { text-align: right; }
-.cockpit .split-money b { display: block; color: var(--success); font-size: 17px; }
-.cockpit .split-money > :last-child b { color: var(--warning); }
+.cockpit .split-money b { display: block; color: var(--text-primary); font-size: 17px; }
+.cockpit .split-money b.green { color: var(--success); }
+.cockpit .split-money b.amber { color: var(--warning); }
+.cockpit .track.track-neutral { background: var(--surface-muted); }
 .cockpit .jump { display: inline-flex; gap: 4px; align-items: center; color: var(--accent-hover); font-size: 13px; font-weight: 650; margin-top: 12px; }
 .cockpit .slab-head .jump { margin-top: 0; }
 .cockpit .logrow, .cockpit .routine-line { width: 100%; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink); text-align: left; min-height: 48px; }
@@ -37,6 +55,8 @@
 .cockpit .logrow small { display: block; color: var(--muted); margin-top: 2px; }
 .cockpit .logrow time { color: var(--muted); white-space: nowrap; }
 .cockpit .logrow strong, .cockpit .logrow > span:nth-last-child(2) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cockpit .routine-empty { align-self: start; }
+.cockpit .routine-empty .empty-state { min-height: 0; padding: 12px; }
 .cockpit .routine-line { display: flex; align-items: center; gap: 11px; font-size: 14px; }
 .cockpit .routine-line i { display: grid; place-items: center; flex: none; width: 21px; height: 21px; border: 1px solid var(--border-strong); border-radius: 6px; }
 .cockpit .routine-line[aria-pressed="true"] i { background: var(--success); color: var(--background); }

@@ -1,0 +1,14 @@
+.freelance-v051 .freelance-intro {
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.freelance-v051 .freelance-intro h1 {
+  font-size: clamp(30px, 3.2vw, 40px);
+  margin: 0;
+}
+@media (max-width: 700px) {
+  .freelance-v051 .freelance-intro {
+    align-items: flex-start;
+  }
+}

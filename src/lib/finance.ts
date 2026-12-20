@@ -132,3 +132,22 @@ export function financialDataForPeriod(
     payments: payments.filter((item) => includes(item.payment_date)),
   };
 }
+
+/** Keep the same financial color semantics across dashboard surfaces. */
+export function financeMetricTone(metric: 'received' | 'remaining', amount: number) {
+  return amount > 0 ? (metric === 'received' ? 'green' : 'amber') : '';
+}
+
+/** Restore an explicitly chosen client, otherwise start at the latest work in view. */
+export function preferredFreelanceClient(
+  clients: Client[],
+  sessions: WorkSession[],
+  rememberedClientId: string,
+) {
+  const remembered = clients.find((client) => client.id === rememberedClientId);
+  if (remembered) return remembered;
+  const byId = new Map(clients.map((client) => [client.id, client]));
+  const recent = sessions.filter((session) => byId.has(session.client_id))
+    .sort(compareSessionsNewestFirst)[0];
+  return (recent ? byId.get(recent.client_id) : undefined) ?? clients[0];
+}

@@ -37,6 +37,16 @@ it('montre sept jours, exclut le chrono en cours et conserve les interactions dâ
     await act(async () => root.render(<MemoryRouter><HomePage /></MemoryRouter>));
     expect(host.querySelectorAll('.week-bars time')).toHaveLength(7);
     expect(host.querySelector('.week-total strong')?.textContent).toBe('0 h 25');
+    const days = host.querySelectorAll<HTMLButtonElement>('.week-bars button');
+    expect(days).toHaveLength(7);
+    expect(days[6].getAttribute('aria-pressed')).toBe('true');
+    expect(days[6].getAttribute('aria-current')).toBe('date');
+    expect(host.querySelector('.day-summary')?.textContent).toBe('Aujourdâ€™hui0 h 25');
+    await act(async () => days[0].click());
+    expect(days[0].getAttribute('aria-pressed')).toBe('true');
+    expect(days[6].getAttribute('aria-pressed')).toBe('false');
+    expect(host.querySelector('.day-summary')?.textContent).toContain('0 h 00');
+    expect(host.querySelector('.week-total strong')?.textContent).toBe('0 h 25');
     const row = Array.from(host.querySelectorAll('button')).find(b => b.textContent?.includes('Session fictive'));
     expect(row).toBeDefined();
     await act(async () => row?.click());

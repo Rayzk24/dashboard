@@ -17,6 +17,7 @@ import { Empty, Modal } from "../../components/ui/Modal";
 import {
   compareSessionsNewestFirst,
   financialSummary,
+  financeMetricTone,
 } from "../../lib/finance";
 import { euro, minutesLabel } from "../../lib/format";
 import {
@@ -34,13 +35,14 @@ export function HomePage() {
   const data = useAppData();
   const [sessionForm, setSessionForm] = useState(false);
   const [selected, setSelected] = useState<WorkSession | null>(null);
+  const [activityDay, setActivityDay] = useState<string | null>(null);
   const [now, setNow] = useState(Date.now());
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 30_000);
     return () => clearInterval(id);
   }, []);
   const day = logicalDayKey(
-    new Date(),
+    new Date(now),
     Number(data.settings?.day_rollover_hour ?? 5),
   );
   const habitSummary = completion(data.habits, data.habitEntries, day);
@@ -75,6 +77,7 @@ export function HomePage() {
       minutes: items.reduce((n, x) => n + Number(x.duration_minutes ?? 0), 0),
     };
   });
+  const selectedActivity = week.find((item) => item.key === activityDay) ?? week[6];
   const max = Math.max(1, ...week.map((d) => d.minutes));
   const ratio = finances.valued
     ? Math.min(100, Math.max(0, (100 * finances.received) / finances.valued))
@@ -139,12 +142,22 @@ export function HomePage() {
             <div className="week-total">
               <strong>{minutesLabel(total)}</strong>
               <span>{week.reduce((n, d) => n + d.count, 0)} sessions</span>
-              <p>Aujourd’hui</p>
-              <b>{minutesLabel(week[6].minutes)}</b>
+              <div className="day-summary" aria-live="polite" aria-atomic="true">
+                <p>{selectedActivity.key === day ? "Aujourd’hui" : short(selectedActivity.key, { weekday: "short", day: "numeric", month: "short" })}</p>
+                <b>{minutesLabel(selectedActivity.minutes)}</b>
+              </div>
             </div>
-            <div className="week-bars">
+            <div className="week-bars" role="group" aria-label="Activité des sept derniers jours">
               {week.map((d) => (
-                <div key={d.key} className={d.key === day ? "current" : ""}>
+                <button
+                  type="button"
+                  key={d.key}
+                  className={d.key === day ? "current" : ""}
+                  aria-current={d.key === day ? "date" : undefined}
+                  aria-pressed={d.key === selectedActivity.key}
+                  aria-label={`${short(d.key, { weekday: "long", day: "numeric", month: "long" })}, ${minutesLabel(d.minutes)}, ${d.count} ${d.count === 1 ? "session" : "sessions"}`}
+                  onClick={() => setActivityDay(d.key)}
+                >
                   <span>
                     {d.minutes
                       ? minutesLabel(d.minutes).replace(" h ", "h")
@@ -161,7 +174,7 @@ export function HomePage() {
                   <time dateTime={d.key}>
                     {short(d.key, { weekday: "short" }).replace(".", "")}
                   </time>
-                </div>
+                </button>
               ))}
             </div>
           </div>
@@ -178,15 +191,15 @@ export function HomePage() {
             <span>Travail valorisé</span>
             <strong>{euro(finances.valued)}</strong>
           </div>
-          <div className="track">
+          <div className={`track${finances.valued > 0 ? "" : " track-neutral"}`}>
             <i style={{ width: ratio + "%" }} />
           </div>
           <div className="split-money">
             <div>
-              Reçu<b>{euro(finances.received)}</b>
+              Reçu<b className={financeMetricTone("received", finances.received)}>{euro(finances.received)}</b>
             </div>
             <div>
-              À recevoir<b>{euro(finances.remaining)}</b>
+              À recevoir<b className={financeMetricTone("remaining", finances.remaining)}>{euro(finances.remaining)}</b>
             </div>
           </div>
           <Link className="jump" to="/freelance">
@@ -242,15 +255,15 @@ export function HomePage() {
             <Empty>Aucune session enregistrée.</Empty>
           )}
         </section>
-        <section className="slab routine">
+        <section className={`slab routine${todayHabits.length ? "" : " routine-empty"}`}>
           <div className="slab-head">
             <h2>
               <ListChecks size={20} />
               Habitudes
             </h2>
-            <span aria-live="polite">
-              {habitSummary.completed} / {habitSummary.scheduled}
-            </span>
+            {todayHabits.length > 0 && (
+              <span aria-live="polite">{habitSummary.completed} / {habitSummary.scheduled}</span>
+            )}
           </div>
           {todayHabits.length ? (
             todayHabits.map((habit) => {

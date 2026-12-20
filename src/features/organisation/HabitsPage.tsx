@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { useAppData } from "../../app/AppDataProvider";
 import { AppSelect } from "../../components/ui/AppSelect";
-import { Modal, Status } from "../../components/ui/Modal";
+import { Empty, Modal, Status } from "../../components/ui/Modal";
 import {
   addDays,
   completion,
@@ -19,6 +19,7 @@ import {
   weekDates,
   weekStart,
 } from "../../lib/habits";
+import { dateLabel, frenchWeekRange } from "../../lib/format";
 import type { Habit } from "../../types/domain";
 
 export function HabitsPage() {
@@ -38,6 +39,7 @@ export function HabitsPage() {
   const active = data.habits
     .filter((habit) => !habit.archived_at)
     .sort((a, b) => a.position - b.position);
+  const selectedHabits = active.filter((habit) => habitScheduled(habit, selectedDate));
   const monthDates = Array.from({ length: 35 }, (_, index) =>
     addDays(weekStart(day).slice(0, 8) + "01", index),
   );
@@ -57,7 +59,7 @@ export function HabitsPage() {
           <div>
             <p className="eyebrow">Vue hebdomadaire</p>
             <h2>
-              {dates[0]} → {dates[6]}
+              {frenchWeekRange(dates[0], dates[6], day.slice(0, 4))}
             </h2>
           </div>
           <div className="week-actions">
@@ -117,6 +119,7 @@ export function HabitsPage() {
             ))}
           </div>
         </div>
+        {!active.length && <Empty>Aucune habitude active.</Empty>}
       </section>
       <section className="habit-stat-grid">
         <Stat
@@ -138,7 +141,7 @@ export function HabitsPage() {
               <p className="eyebrow">Mois</p>
               <h2>Vue d’ensemble</h2>
             </div>
-            <Status>{selectedDate}</Status>
+            <Status>{dateLabel(selectedDate)}</Status>
           </header>
           <div className="month-grid">
             {monthDates.map((date) => {
@@ -164,14 +167,12 @@ export function HabitsPage() {
           <header className="section-title">
             <div>
               <p className="eyebrow">Détail</p>
-              <h2>{selectedDate}</h2>
+              <h2>{dateLabel(selectedDate)}</h2>
             </div>
           </header>
-          {active
-            .filter((habit) => habitScheduled(habit, selectedDate))
-            .map((habit) => (
-              <HabitToggle key={habit.id} habit={habit} date={selectedDate} />
-            ))}
+          {selectedHabits.length ? selectedHabits.map((habit) => (
+            <HabitToggle key={habit.id} habit={habit} date={selectedDate} />
+          )) : <Empty>Aucune habitude prévue ce jour-là.</Empty>}
         </section>
       </div>
       <section className="panel habit-manage-panel">
