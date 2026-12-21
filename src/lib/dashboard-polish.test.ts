@@ -5,6 +5,8 @@ import type { Client, WorkSession } from "../types/domain";
 
 describe("dashboard polish", () => {
   it("uses the same color semantics for amounts and keeps zero neutral", () => {
+    expect(financeMetricTone("valued", 12)).toBe("blue");
+    expect(financeMetricTone("valued", 0)).toBe("");
     expect(financeMetricTone("received", 12)).toBe("green");
     expect(financeMetricTone("remaining", 12)).toBe("amber");
     expect(financeMetricTone("received", 0)).toBe("");

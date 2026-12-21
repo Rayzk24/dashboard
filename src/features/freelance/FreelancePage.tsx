@@ -222,6 +222,7 @@ export function FreelancePage() {
           <Metric
             label="Travail valorisé"
             value={euro(summary.valued)}
+            tone={financeMetricTone("valued", summary.valued)}
           />
           <Metric label="Reçu" value={euro(summary.received)} tone={financeMetricTone("received", summary.received)} />
           <Metric
@@ -493,6 +494,7 @@ function ClientWorkspace({
         <Metric
           label="Travail valorisé"
           value={euro(summary.generated)}
+          tone={financeMetricTone("valued", summary.generated)}
         />
         <Metric label="Reçu" value={euro(summary.received)} tone={financeMetricTone("received", summary.received)} />
         <Metric
@@ -1014,9 +1016,9 @@ function Metric({
   wrapValue?: boolean;
 }) {
   return (
-    <div className={`metric ${tone} ${wrapValue ? "wrap-value" : ""}`}>
+    <div className={`metric ${wrapValue ? "wrap-value" : ""}`}>
       <span>{label}</span>
-      <strong>{value}</strong>
+      <strong className={tone ? `amount-${tone}` : undefined}>{value}</strong>
     </div>
   );
 }

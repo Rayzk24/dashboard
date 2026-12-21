@@ -134,8 +134,14 @@ export function financialDataForPeriod(
 }
 
 /** Keep the same financial color semantics across dashboard surfaces. */
-export function financeMetricTone(metric: 'received' | 'remaining', amount: number) {
-  return amount > 0 ? (metric === 'received' ? 'green' : 'amber') : '';
+const financeMetricTones = {
+  valued: 'blue',
+  received: 'green',
+  remaining: 'amber',
+} as const;
+
+export function financeMetricTone(metric: keyof typeof financeMetricTones, amount: number) {
+  return amount > 0 ? financeMetricTones[metric] : '';
 }
 
 /** Restore an explicitly chosen client, otherwise start at the latest work in view. */

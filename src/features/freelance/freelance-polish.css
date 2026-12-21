@@ -12,3 +12,13 @@
     align-items: flex-start;
   }
 }
+
+.freelance-v051 .metric strong.amount-blue {
+  color: #80bcff;
+}
+.freelance-v051 .metric strong.amount-amber {
+  color: #ffc574;
+}
+.freelance-v051 .metric strong.amount-green {
+  color: #7adea0;
+}
