@@ -189,7 +189,7 @@ export function HomePage() {
           </div>
           <div className="ledger-main">
             <span>Travail valorisé</span>
-            <strong>{euro(finances.valued)}</strong>
+            <strong className={financeMetricTone("valued", finances.valued)}>{euro(finances.valued)}</strong>
           </div>
           <div className={`track${finances.valued > 0 ? "" : " track-neutral"}`}>
             <i style={{ width: ratio + "%" }} />

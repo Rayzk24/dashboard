@@ -38,6 +38,7 @@
   .cockpit .week-bars > button, .cockpit .week-bars i { transition: none; }
 }
 .cockpit .ledger-main strong { font-size: 23px; letter-spacing: -.035em; white-space: nowrap; }
+.cockpit .ledger-main strong.blue { color: #80bcff; }
 .cockpit .track { height: 7px; background: var(--warning-soft); border-radius: 99px; overflow: hidden; margin: 14px 0; }
 .cockpit .track i { display: block; height: 100%; background: var(--success); }
 .cockpit .split-money > :last-child { text-align: right; }

@@ -26,7 +26,7 @@ it('montre sept jours, exclut le chrono en cours et conserve les interactions dâ
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(new Date(2026, 11, 15, 15));
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
-  const base = { client_id: 'example', project_id: null, net_amount: 15, is_running: false, created_at: '2026-12-15T12:00:00Z' };
+  const base = { client_id: 'example', project_id: null, net_amount: 15, time_category: 'billable', is_running: false, created_at: '2026-12-15T12:00:00Z' };
   fixture.sessions = [
     { ...base, id: 'today', title: 'Session fictive', session_date: '2026-12-15', duration_minutes: 25 },
     { ...base, id: 'old', title: 'Archives', session_date: '2026-12-08', duration_minutes: 90 },
@@ -35,6 +35,7 @@ it('montre sept jours, exclut le chrono en cours et conserve les interactions dâ
   const root = createRoot(host);
   try {
     await act(async () => root.render(<MemoryRouter><HomePage /></MemoryRouter>));
+    expect(host.querySelector('.ledger-main strong')?.className).toBe('blue');
     expect(host.querySelectorAll('.week-bars time')).toHaveLength(7);
     expect(host.querySelector('.week-total strong')?.textContent).toBe('0 h 25');
     const days = host.querySelectorAll<HTMLButtonElement>('.week-bars button');
@@ -55,6 +56,9 @@ it('montre sept jours, exclut le chrono en cours et conserve les interactions dâ
     expect(add).toBeDefined();
     await act(async () => add?.click());
     expect(host.querySelector('[aria-label="Client de test"]')).not.toBeNull();
+    fixture.sessions = [];
+    await act(async () => root.render(<MemoryRouter><HomePage /></MemoryRouter>));
+    expect(host.querySelector('.ledger-main strong')?.className).toBe('');
   } finally {
     await act(async () => root.unmount());
     vi.unstubAllGlobals();
