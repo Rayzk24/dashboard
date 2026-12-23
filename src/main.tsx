@@ -4,6 +4,7 @@ import App from './App';
 import './styles.css';
 import './midnight.css';
 import './mobile.css';
+import './cockpit.css';
 
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
   <React.StrictMode>

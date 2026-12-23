@@ -1,5 +1,8 @@
 import {
   LayoutDashboard,
+  CalendarRange,
+  Ellipsis,
+  FolderKanban,
   ListChecks,
   LogOut,
   NotebookPen,
@@ -7,7 +10,8 @@ import {
   UserRound,
   Users,
 } from 'lucide-react';
-import { useLayoutEffect } from 'react';
+import { useLayoutEffect, useState } from 'react';
+import { Modal } from '../ui/Modal';
 import { motion, useReducedMotion } from 'framer-motion';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAppData } from '../../app/AppDataProvider';
@@ -21,10 +25,13 @@ const navigation = [
   { to: '/freelance', label: 'Freelance', icon: Users },
   { to: '/notes', label: 'Notes', icon: NotebookPen },
   { to: '/personnel', label: 'Personnel', icon: UserRound },
+  { to: '/projets', label: 'Projets', icon: FolderKanban },
+  { to: '/bilan', label: 'Bilan', icon: CalendarRange },
 ];
 
 export function AppShell({ onSignOut }: { onSignOut: () => void }) {
   useMobileViewport();
+  const [moreOpen, setMoreOpen] = useState(false);
   const { pathname } = useLocation();
   useLayoutEffect(() => {
     if (window.matchMedia('(max-width: 850px)').matches) window.scrollTo({ top: 0, behavior: 'instant' });
@@ -95,9 +102,18 @@ export function AppShell({ onSignOut }: { onSignOut: () => void }) {
         ) : null}
         <Outlet />
       </main>
-      <nav className="mobile-nav">
-        {navigation.map((item) => <NavItem key={item.to} group="mobile" {...item} />)}
+      <nav className="mobile-nav" aria-label="Navigation mobile">
+        {navigation.slice(0, 4).map((item) => <NavItem key={item.to} group="mobile" {...item} />)}
+        <button type="button" className={`nav-item mobile-more-button ${["/personnel", "/projets", "/bilan", "/settings"].includes(pathname) ? "active" : ""}`} onClick={() => setMoreOpen(true)} aria-expanded={moreOpen} aria-haspopup="dialog">
+          <Ellipsis size={19} /><span>Plus</span>
+        </button>
       </nav>
+      {moreOpen && <Modal title="Plus" onClose={() => setMoreOpen(false)}>
+        <nav className="mobile-more-links" aria-label="Autres sections">
+          {[...navigation.slice(4), { to: "/settings", label: "Réglages", icon: Settings }].map(({to,label,icon:Icon}) =>
+            <NavLink key={to} to={to} className={({isActive}) => `nav-item ${isActive ? "active" : ""}`} onClick={() => setMoreOpen(false)}><Icon size={19}/><span>{label}</span></NavLink>)}
+        </nav>
+      </Modal>}
     </div>
   );
 }

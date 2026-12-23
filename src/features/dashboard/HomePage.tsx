@@ -29,6 +29,7 @@ import {
 import type { WorkSession } from "../../types/domain";
 import { SessionDetailsModal } from "../freelance/SessionDetailsModal";
 
+import { Stopwatch } from "./Stopwatch";
 import "./home.css";
 
 export function HomePage() {
@@ -129,6 +130,7 @@ export function HomePage() {
           </button>
         )}
       </header>
+      <Stopwatch />
       <div className="overview">
         <section className="slab activity">
           <div className="slab-head">

@@ -12,7 +12,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAppData } from "../../app/AppDataProvider";
 import { AppSelect } from "../../components/ui/AppSelect";
 import {
@@ -197,6 +197,7 @@ export function FreelancePage() {
             <h2>Suivi professionnel</h2>
           </div>
           <div className="freelance-global-actions">
+            <Link to="/bilan" className="button subtle"><FileText size={16}/> Bilan</Link>
             <button
               className="button subtle analytics-trigger"
               type="button"

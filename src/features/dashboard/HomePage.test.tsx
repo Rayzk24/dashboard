@@ -18,6 +18,7 @@ vi.mock('../../components/ui/Modal', () => ({
   Empty: ({ children }: { children: React.ReactNode }) => <p>{children}</p>,
   Modal: ({ children, title }: { children: React.ReactNode; title: string }) => <section role="dialog" aria-label={title}>{children}</section>,
 }));
+vi.mock('./Stopwatch', () => ({ Stopwatch: () => null }));
 vi.mock('../freelance/SessionDetailsModal', () => ({
   SessionDetailsModal: ({ session }: { session: { title: string } }) => <section role="dialog">{session.title}</section>,
 }));

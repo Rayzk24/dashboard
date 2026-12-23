@@ -7,6 +7,8 @@ import { HomePage } from '../features/dashboard/HomePage';
 import { HabitsPage } from '../features/organisation/HabitsPage';
 import { FreelancePage } from '../features/freelance/FreelancePage';
 import { PersonalPage } from '../features/personal/PersonalPage';
+import { PersonalProjectsPage } from '../features/personal/PersonalProjectsPage';
+import { MonthlyReview } from '../features/freelance/MonthlyReview';
 import { SettingsPage } from '../features/settings/SettingsPage';
 
 const NotesPage = lazy(() =>
@@ -21,7 +23,7 @@ const notesRoute = (
 
 export function DashboardApp({ session, onSignOut }: { session: Session; onSignOut: () => void }) {
   return (
-    <AppDataProvider session={session}>
+    <AppDataProvider key={session.user.id} session={session}>
       <BrowserRouter>
         <Routes>
           <Route element={<AppShell onSignOut={onSignOut} />}>
@@ -32,6 +34,8 @@ export function DashboardApp({ session, onSignOut }: { session: Session; onSignO
             <Route path="/notes" element={notesRoute} />
             <Route path="/notes/:noteId" element={notesRoute} />
             <Route path="/personnel" element={<PersonalPage />} />
+            <Route path="/projets" element={<PersonalProjectsPage />} />
+            <Route path="/bilan" element={<MonthlyReview />} />
             <Route path="/settings" element={<SettingsPage onSignOut={onSignOut} />} />
             <Route path="*" element={<Navigate replace to="/" />} />
           </Route>

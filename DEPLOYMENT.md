@@ -69,3 +69,11 @@ Vérifiez que `.env.local`, `dist`, les exports CSV et les données personnelles
 - [ ] Navigation mobile à cinq onglets sur 375, 390 et 430 px.
 
 En cas de problème frontend, redéployez le déploiement Cloudflare précédent. La migration Notes est additive ; ne supprimez la table ou des données qu’après sauvegarde et analyse explicite.
+
+## Outils personnels et chrono
+
+La migration `supabase/migrations/20261223215206_dashboard_cockpit.sql` ajoute trois tables privées et vides : projets personnels, instantané de budget et chrono indépendant. Elle ne modifie ni les données existantes ni les calculs des sessions ou règlements.
+
+Appliquez cette migration avant le déploiement du frontend. Les trois tables doivent avoir RLS activée, avec accès limité au compte administrateur propriétaire de la ligne. Le chrono est synchronisé à l’ouverture, au retour au premier plan et périodiquement sur l’accueil. Les dates de départ et les durées accumulées survivent à la fermeture de l’onglet ; un chrono n’ajoute jamais automatiquement une session freelance. Les budgets sont deux montants saisis manuellement et le reste estimé n’inclut que les achats prévus dont le prix est renseigné.
+
+En cas de retour à la version frontend précédente, laissez les trois tables en place pour conserver les nouvelles données.

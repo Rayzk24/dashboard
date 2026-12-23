@@ -1,6 +1,7 @@
 import {
   useEffect,
   useMemo,
+  useRef,
   useState,
   type FormEvent,
   type ReactNode,
@@ -170,6 +171,8 @@ export function SessionForm({
   projectId: fixedProjectId,
   running = false,
   lockClient = false,
+  initialDurationMinutes = 60,
+  checkDuplicate = false,
   session,
   onDone,
 }: {
@@ -177,6 +180,8 @@ export function SessionForm({
   projectId?: string;
   running?: boolean;
   lockClient?: boolean;
+  initialDurationMinutes?: number;
+  checkDuplicate?: boolean;
   session?: WorkSession;
   onDone?: () => void;
 }) {
@@ -203,10 +208,10 @@ export function SessionForm({
       logicalDayKey(new Date(), Number(settings?.day_rollover_hour ?? 5)),
   );
   const [hours, setHours] = useState(
-    String(Math.floor(Number(session?.duration_minutes ?? 60) / 60)),
+    String(Math.floor(Number(session?.duration_minutes ?? initialDurationMinutes) / 60)),
   );
   const [minutes, setMinutes] = useState(
-    String(Number(session?.duration_minutes ?? 60) % 60),
+    String(Number(session?.duration_minutes ?? initialDurationMinutes) % 60),
   );
   const [description, setDescription] = useState(
     session?.public_description ?? "",
@@ -313,7 +318,9 @@ export function SessionForm({
   const commissionLabel = appliedCommission.toLocaleString("fr-FR", {
     maximumFractionDigits: 2,
   });
+  const submitting = useRef(false);
   const save = async () => {
+    if (submitting.current) return;
     setError(null);
     if (!client || !title.trim()) {
       setError("Le titre de la session est obligatoire.");
@@ -324,6 +331,14 @@ export function SessionForm({
       (!Number.isFinite(appliedCommissionCap) || appliedCommissionCap < 0)
     ) {
       setError("Le plafond de commission doit être un montant positif.");
+      return;
+    }
+    const titleKey = (name: string) => name.trim().replace(/\s+/g, " ").toLocaleLowerCase("fr");
+    if (checkDuplicate && !session && sessions.some(item =>
+      !item.is_running && item.client_id === client.id && item.session_date === date &&
+      Number(item.duration_minutes) === actualDuration && titleKey(item.title) === titleKey(title)
+    )) {
+      setError("Une session avec ce titre, cette date et cette durée existe déjà pour ce client.");
       return;
     }
     const alreadyAllocated = session
@@ -352,6 +367,7 @@ export function SessionForm({
       commission_amount: preview.commission,
       net_amount: preview.net,
     };
+    submitting.current = true;
     try {
       const storedCommissionCap =
         settings?.commission_cap == null ? null : Number(settings.commission_cap);
@@ -368,6 +384,8 @@ export function SessionForm({
       onDone?.();
     } catch {
       setError("La session n’a pas pu être enregistrée.");
+    } finally {
+      submitting.current = false;
     }
   };
   return (

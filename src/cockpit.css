@@ -1,0 +1,80 @@
+.cockpit-workspace {display:grid;gap:14px}
+.cockpit-workspace > .button {justify-self:start}
+.cockpit-workspace .cockpit-intro {margin-bottom:3px}
+.cockpit-intro h1 span,.cockpit-panel h2 svg {color:var(--accent-hover)}
+.cockpit-panel {min-width:0;padding:20px;align-self:start;overflow-wrap:anywhere}
+.budget-panel {margin-bottom:16px}
+.cockpit-panel h2,.stopwatch-summary h2 {margin:0;display:flex;align-items:center;gap:8px;font-size:19px}
+.cockpit-panel h2:not(:first-child) {margin-top:5px}
+.cockpit-inline {display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.cockpit-links {justify-content:flex-start}
+.cockpit-muted,.cockpit-panel p,.cockpit-panel small {color:var(--text-secondary)}
+.cockpit-notice {color:var(--warning);overflow-wrap:anywhere}
+.cockpit-warning {color:var(--warning)}
+.cockpit-workspace .cockpit-notice,.stopwatch-panel .cockpit-notice {font-size:13px}
+.cockpit-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cockpit-metrics {display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:10px;margin:14px 0}
+.cockpit-metrics div {padding:12px 14px;border:1px solid var(--border);border-radius:14px;background:var(--surface-muted)}
+.cockpit-metrics dt,.cockpit-metrics small {color:var(--text-secondary);font-size:12px}
+.cockpit-metrics dd {margin:4px 0;font-size:clamp(16px,2.1vw,22px);font-weight:730;font-variant-numeric:tabular-nums}
+.cockpit-form {display:grid;gap:12px}
+.cockpit-form > p {margin:0 0 4px;color:var(--text-secondary)}
+.cockpit-form .field select,.month-controls input,.recap-copy {color:var(--text-primary);background:var(--surface-muted);border:1px solid var(--border);border-radius:var(--radius-control);padding:9px 12px;min-height:44px;font:inherit;min-width:0}
+.cockpit-form .field select option {background:var(--background-elevated)}
+.cockpit-form small {color:var(--text-secondary)}
+.cockpit-icon {display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-hover);border-radius:11px;width:36px;height:36px;flex:none}
+.cockpit-pill {display:inline-flex;font-size:12px;font-weight:650;color:var(--text-secondary);padding:3px 9px;border-radius:20px;background:var(--surface-muted);border:1px solid var(--border)}
+.cockpit-pill.active {color:var(--accent-hover);background:var(--accent-softer)}
+.cockpit-pill.done {color:var(--success);background:var(--success-soft)}
+.project-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}
+.project-tile {min-width:0;display:grid;gap:9px;justify-items:start;text-align:left;padding:17px;border-radius:var(--radius-card);border:1px solid var(--border);background:linear-gradient(145deg,var(--accent-softer),transparent 82%),var(--surface);color:var(--text-primary);overflow-wrap:anywhere;transition:border-color 150ms ease,background-color 150ms ease}
+.project-tile:hover {background-color:var(--surface-raised);border-color:var(--border-strong)}
+.project-tile > strong {font-size:19px}
+.project-tile > small,.project-description {color:var(--text-secondary)}
+.project-tile > small b {color:var(--accent-hover);margin-right:5px}
+.project-tile-head {display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px}
+.project-description {display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.project-detail-description,.review-sessions p {white-space:pre-wrap}
+.project-steps,.project-timeline,.review-sessions {list-style:none;padding:0;display:grid;gap:5px}
+.project-step {width:100%;font:inherit;color:var(--text-primary);border:0;background:transparent;text-align:left;display:flex;gap:10px;align-items:center;min-height:44px;border-radius:10px;padding:5px 8px;overflow-wrap:anywhere}
+.project-step:hover,.review-summary:hover {background:var(--surface-muted)}
+.project-step[aria-pressed=true] {color:var(--text-secondary);text-decoration:line-through}
+.project-check {display:grid;place-items:center;flex:none;width:21px;height:21px;border:1px solid var(--border-strong);border-radius:6px}
+.project-step[aria-pressed=true] .project-check {background:var(--success);color:var(--background);border-color:transparent}
+.project-timeline li,.review-sessions li {display:grid;grid-template-columns:minmax(65px,max-content) minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.project-timeline time,.review-sessions time {font-size:12px;color:var(--text-secondary)}
+.cockpit-quick-add {display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin-top:12px}
+.cockpit-quick-add .field {flex:1 1 130px;min-width:0;margin:0}
+.stopwatch-panel {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 18px;margin:0 0 16px}
+.stopwatch-panel p {margin:3px 0 0;font-size:13px;color:var(--text-secondary)}
+.stopwatch-panel > p {flex-basis:100%}
+.stopwatch-summary,.stopwatch-actions {display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.stopwatch-time {font-variant-numeric:tabular-nums;font-weight:760;font-size:24px;min-width:5ch;margin-inline:8px;color:var(--accent-hover)}
+.stopwatch-time.paused {color:var(--warning)}
+.month-controls {display:flex;align-items:center;gap:6px;max-width:100%}
+.month-review-title {text-transform:capitalize}
+.month-controls .icon-button {flex:none}
+.month-controls input {max-width:100%}
+.recap-copy {width:100%;margin-top:8px}
+.review-groups {display:grid;gap:8px;margin-top:12px}
+.review-group {border:1px solid var(--border);border-radius:14px;min-width:0;overflow:hidden}
+.review-summary {text-align:left;width:100%;border:0;border-radius:0;color:var(--text-primary);background:transparent;display:grid;grid-template-columns:minmax(0,1fr) max-content max-content;gap:10px;align-items:center;padding:11px 13px;min-height:48px}
+.review-summary small {display:block}
+.review-summary b {font-variant-numeric:tabular-nums}
+.review-summary[aria-expanded=true] svg {transform:rotate(90deg)}
+.review-sessions {padding:0 12px;margin:0 0 12px}
+.review-sessions p {margin:4px 0 0}
+.mobile-more-links {display:grid;gap:8px}
+.mobile-more-links .nav-item {min-height:48px;background:var(--surface-muted)}
+.mobile-nav .mobile-more-button {border:0;font:inherit}
+.mobile-nav .mobile-more-button.active {color:var(--accent-hover)}
+@media(max-width:850px) {
+ .cockpit-panel {padding:14px}
+ .cockpit-grid {grid-template-columns:1fr}
+ .cockpit-metrics {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stopwatch-panel {align-items:flex-start}
+ .stopwatch-actions .button,.stopwatch-actions .text-link {min-height:44px}
+ .cockpit-form .field select,.month-controls input,.recap-copy {font-size:16px}
+ .mobile-nav .mobile-more-button {width:100%;min-width:0;font-size:10px}
+}
+@media (prefers-reduced-motion:reduce) {.project-tile {transition:none}}
