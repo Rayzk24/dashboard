@@ -1,4 +1,3 @@
-import { BudgetPanel } from "./BudgetPanel";
 import { useMemo, useState } from "react";
 import { ExternalLink, Pencil, Plus, Trash2 } from "lucide-react";
 import { useAppData } from "../../app/AppDataProvider";
@@ -38,7 +37,6 @@ export function PersonalPage() {
           <Plus size={16} /> Ajouter un achat
         </button>
       </div>
-      <BudgetPanel />
       <section className="panel purchases-panel">
         <header className="section-title purchases-header">
           <div>

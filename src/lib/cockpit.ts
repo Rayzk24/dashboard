@@ -1,4 +1,4 @@
-import type { Client, Project, Purchase, WorkSession } from "../types/domain";
+import type { Client, Project, WorkSession } from "../types/domain";
 import { compareSessionsNewestFirst } from "./finance";
 import { dateLabel, minutesLabel } from "./format";
 export type Timer = { status:"running"|"paused"|"stopped"; accumulated_ms:number; running_since:string|null };
@@ -18,26 +18,6 @@ export function transition(timer: Timer|null, action: TimerAction, now: number):
 }
 export function durationParts(ms:number) {
  const s=Math.floor(ms/1000); return [Math.floor(s/3600),Math.floor(s/60)%60,s%60];
-}
-export function parseBudget(input:string) {
- const n=input.trim().replace(",",".");
- if (!n) return null;
- if (!/^\d{1,6}(\.\d{1,2})?$/.test(n)) throw new Error("Entre un montant positif avec deux décimales au maximum.");
- return Math.round(Number(n)*100);
-}
-export function plannedImpact(purchases:Purchase[], spendable:number|null) {
- const planned=purchases.filter(p=>p.status==="planned");
- const cost=planned.reduce((sum,p)=>sum+Math.round(Math.max(0,Number(p.estimated_price)||0)*100),0);
- return {cost, missing:planned.filter(p=>p.estimated_price===null).length, remaining:spendable===null ? null : spendable-cost};
-}
-export function projectLink(input:string, github=false):string|null {
- const clean=input.trim(); if(!clean)return null;
- try{
-  const url=new URL(clean);
-  if(!["https:","http:"].includes(url.protocol)||url.username||url.password||url.href.length>400||
-   (github&&(url.hostname!=="github.com"||url.protocol!=="https:"||url.port||url.pathname==="/"))) throw new Error();
-  return url.href;
- }catch{throw new Error(github?"Entre un lien https://github.com/ valide.":"Entre un lien de site commençant par https:// ou http://.");}
 }
 export function shiftMonth(month:string, delta:number) {
  const [year,m]=month.split("-").map(Number); return new Date(Date.UTC(year,m-1+delta,1,12)).toISOString().slice(0,7);

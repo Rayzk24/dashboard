@@ -2,7 +2,6 @@ import {
   LayoutDashboard,
   CalendarRange,
   Ellipsis,
-  FolderKanban,
   ListChecks,
   LogOut,
   NotebookPen,
@@ -25,7 +24,6 @@ const navigation = [
   { to: '/freelance', label: 'Freelance', icon: Users },
   { to: '/notes', label: 'Notes', icon: NotebookPen },
   { to: '/personnel', label: 'Personnel', icon: UserRound },
-  { to: '/projets', label: 'Projets', icon: FolderKanban },
   { to: '/bilan', label: 'Bilan', icon: CalendarRange },
 ];
 
@@ -104,7 +102,7 @@ export function AppShell({ onSignOut }: { onSignOut: () => void }) {
       </main>
       <nav className="mobile-nav" aria-label="Navigation mobile">
         {navigation.slice(0, 4).map((item) => <NavItem key={item.to} group="mobile" {...item} />)}
-        <button type="button" className={`nav-item mobile-more-button ${["/personnel", "/projets", "/bilan", "/settings"].includes(pathname) ? "active" : ""}`} onClick={() => setMoreOpen(true)} aria-expanded={moreOpen} aria-haspopup="dialog">
+        <button type="button" className={`nav-item mobile-more-button ${["/personnel", "/bilan", "/settings"].includes(pathname) ? "active" : ""}`} onClick={() => setMoreOpen(true)} aria-expanded={moreOpen} aria-haspopup="dialog">
           <Ellipsis size={19} /><span>Plus</span>
         </button>
       </nav>
